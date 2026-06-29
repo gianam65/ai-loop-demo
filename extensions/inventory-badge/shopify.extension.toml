@@ -1,0 +1,9 @@
+# Theme App Extension manifest for Inventory Badge.
+# Merchants add the "Inventory Badge" app block to their product template from
+# the theme editor; no theme code editing required.
+api_version = "2024-10"
+
+[[extensions]]
+type = "theme"
+name = "Inventory Badge"
+handle = "inventory-badge"

@@ -1,0 +1,31 @@
+/* Inventory Badge — lightweight, responsive, no JavaScript. */
+.inventory-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  background-color: var(--inventory-badge-color, #d72c0d);
+  max-width: 100%;
+}
+
+.inventory-badge__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inventory-badge__icon {
+  font-size: 1em;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .inventory-badge {
+    font-size: 0.8rem;
+  }
+}

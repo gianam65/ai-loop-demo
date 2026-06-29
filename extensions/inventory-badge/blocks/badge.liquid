@@ -1,0 +1,107 @@
+{% comment %}
+  Inventory Badge — Theme App Extension block.
+
+  Renders a configurable inventory badge on the product page. The decision rule
+  here mirrors the domain logic in `src/domain/badge.ts` exactly (single source
+  of truth — see ADR-0004):
+
+    show when  enabled AND inventory <= threshold   (inclusive)
+    text       replaces {inventory} with the live count
+    inventory  clamped to >= 0
+
+  Lightweight and responsive: no JavaScript, one small stylesheet, inline-safe.
+{% endcomment %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign inventory = variant.inventory_quantity | default: 0
+  if inventory < 0
+    assign inventory = 0
+  endif
+
+  assign should_show = false
+  if block.settings.enabled and inventory <= block.settings.threshold
+    assign should_show = true
+  endif
+-%}
+
+{%- if should_show -%}
+  {%- liquid
+    assign label = block.settings.text | replace: '{inventory}', inventory
+
+    case block.settings.icon
+      when 'fire'
+        assign glyph = '🔥'
+      when 'check'
+        assign glyph = '✅'
+      when 'cross'
+        assign glyph = '❌'
+      when 'sparkle'
+        assign glyph = '✨'
+      else
+        assign glyph = ''
+    endcase
+  -%}
+  <span
+    class="inventory-badge"
+    style="--inventory-badge-color: {{ block.settings.color | default: '#d72c0d' }};"
+    {{ block.shopify_attributes }}
+  >
+    {%- if glyph != '' -%}
+      <span class="inventory-badge__icon" aria-hidden="true">{{ glyph }}</span>
+    {%- endif -%}
+    <span class="inventory-badge__text">{{ label }}</span>
+  </span>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Inventory Badge",
+  "target": "section",
+  "stylesheet": "inventory-badge.css",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Badge text",
+      "info": "Use {inventory} to insert the current stock count.",
+      "default": "Only {inventory} left"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Badge color",
+      "default": "#d72c0d"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        { "value": "none", "label": "No icon" },
+        { "value": "fire", "label": "🔥 Fire" },
+        { "value": "check", "label": "✅ Check" },
+        { "value": "cross", "label": "❌ Cross" },
+        { "value": "sparkle", "label": "✨ Sparkle" }
+      ],
+      "default": "fire"
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Inventory threshold",
+      "info": "Show the badge when inventory is at or below this number.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 5
+    }
+  ]
+}
+{% endschema %}
