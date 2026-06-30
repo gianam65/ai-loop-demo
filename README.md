@@ -79,7 +79,7 @@ See [`docs/architecture.md`](docs/architecture.md) → "Running the Shopify surf
 ## Engineering process
 
 This repo follows the AI Operating System in [`.ai/`](.ai/). Start at
-[`.ai/CLAUDE.md`](.ai/CLAUDE.md). Key artifacts produced by the workflow:
+[`CLAUDE.md`](CLAUDE.md). Key artifacts produced by the workflow:
 
 - [Feature specification](docs/feature-spec.md)
 - [Test design](docs/test-design.md)
